@@ -1,0 +1,102 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.4",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Save to Comp Library?",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Add a couple of tags and this screenshot will be searchable by the whole team.",
+      "wrap": true,
+      "size": "Small",
+      "color": "Default",
+      "isSubtle": true
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "patternType",
+      "label": "Pattern type",
+      "isRequired": true,
+      "errorMessage": "Please select a pattern type",
+      "style": "compact",
+      "placeholder": "Select a pattern...",
+      "choices": [
+        { "title": "PDP Layout", "value": "PDP Layout" },
+        { "title": "PLP / Category Layout", "value": "PLP / Category Layout" },
+        { "title": "Search & Filtering", "value": "Search & Filtering" },
+        { "title": "Cart & Checkout", "value": "Cart & Checkout" },
+        { "title": "Navigation & IA", "value": "Navigation & IA" },
+        { "title": "Onboarding & Auth", "value": "Onboarding & Auth" },
+        { "title": "Account & Profile", "value": "Account & Profile" },
+        { "title": "Empty States", "value": "Empty States" },
+        { "title": "Error States", "value": "Error States" },
+        { "title": "Promotions & Offers", "value": "Promotions & Offers" },
+        { "title": "Mobile Patterns", "value": "Mobile Patterns" },
+        { "title": "Accessibility", "value": "Accessibility" },
+        { "title": "Other", "value": "Other" }
+      ]
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "source",
+      "label": "Source / competitor",
+      "isRequired": true,
+      "errorMessage": "Please select a source",
+      "style": "compact",
+      "placeholder": "Select a source...",
+      "choices": [
+        { "title": "Home Depot", "value": "Home Depot" },
+        { "title": "Lowe's", "value": "Lowe's" },
+        { "title": "Menards", "value": "Menards" },
+        { "title": "Amazon", "value": "Amazon" },
+        { "title": "Walmart", "value": "Walmart" },
+        { "title": "Target", "value": "Target" },
+        { "title": "Wayfair", "value": "Wayfair" },
+        { "title": "IKEA", "value": "IKEA" },
+        { "title": "Instacart", "value": "Instacart" },
+        { "title": "Baymard Institute", "value": "Baymard Institute" },
+        { "title": "Nielsen Norman Group", "value": "Nielsen Norman Group" },
+        { "title": "Other", "value": "Other" }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "whatsNotable",
+      "label": "What's notable about this?",
+      "isRequired": false,
+      "placeholder": "e.g. Sticky add-to-cart bar that follows scroll on mobile",
+      "maxLength": 200
+    },
+    {
+      "type": "Input.Text",
+      "id": "relatedDesignArea",
+      "label": "Related design area (optional)",
+      "isRequired": false,
+      "placeholder": "e.g. Figma link or ADO ticket URL"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Save to Library",
+      "style": "positive",
+      "data": {
+        "action": "saveToCompLibrary"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Skip",
+      "style": "default",
+      "data": {
+        "action": "skipCompLibrary"
+      }
+    }
+  ]
+}
